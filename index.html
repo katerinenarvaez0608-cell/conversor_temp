@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperaturas</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome para los iconos de temperatura -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuente Google Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container">
+        <section class="card">
+            <header class="card-header">
+                <div class="header-icon">
+                    <i class="fa-solid fa-temperature-three-quarters"></i>
+                </div>
+                <h1>Conversor de Temperaturas</h1>
+                <p>Convierte valores al instante entre Celsius, Fahrenheit y Kelvin.</p>
+            </header>
+
+            <form id="converter-form" class="converter-form" onsubmit="return false;">
+                <!-- Entrada de valor -->
+                <div class="input-group">
+                    <label for="temperature-input">Valor a convertir</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="temperature-input" 
+                            placeholder="Ej. 25" 
+                            step="any"
+                            autocomplete="off"
+                        >
+                        <span class="clear-input-btn" id="clear-btn" title="Limpiar campos">
+                            <i class="fa-solid fa-xmark"></i>
+                        </span>
+                    </div>
+                    <span class="error-message" id="error-message">Por favor, ingresa un número válido.</span>
+                </div>
+
+                <!-- Selección de Unidades -->
+                <div class="selector-group">
+                    <div class="select-wrapper">
+                        <label for="from-unit">De:</label>
+                        <select id="from-unit">
+                            <option value="C" selected>Celsius (°C)</option>
+                            <option value="F">Fahrenheit (°F)</option>
+                            <option value="K">Kelvin (K)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="swap-btn" class="swap-btn" title="Intercambiar unidades" aria-label="Intercambiar unidades">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </button>
+
+                    <div class="select-wrapper">
+                        <label for="to-unit">A:</label>
+                        <select id="to-unit">
+                            <option value="C">Celsius (°C)</option>
+                            <option value="F" selected>Fahrenheit (°F)</option>
+                            <option value="K">Kelvin (K)</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Sección de Resultado -->
+            <div class="result-card" id="result-card">
+                <div class="status-badge" id="status-badge">
+                    <i id="status-icon" class="fa-solid fa-thermometer-half"></i>
+                    <span id="status-text">Introduce un valor</span>
+                </div>
+                
+                <div class="result-display">
+                    <span class="result-value" id="result-value">--</span>
+                    <span class="result-unit" id="result-unit">°F</span>
+                </div>
+                
+                <p class="result-formula" id="result-formula">Fórmula aplicada aparecerá aquí</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

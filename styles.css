@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Variables Globales y Paleta de Colores (Frío / Cálido)
+   ========================================================================== */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    
+    /* Estados Térmicos */
+    --cold-color: #0284c7;
+    --cold-bg: #e0f2fe;
+    --neutral-color: #059669;
+    --neutral-bg: #d1fae5;
+    --warm-color: #ea580c;
+    --warm-bg: #ffedd5;
+    
+    --primary-accent: #6366f1;
+    --primary-hover: #4f46e5;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --radius: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Reset y Estilos Base
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+}
+
+/* ==========================================================================
+   Tarjeta Principal
+   ========================================================================== */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header-icon {
+    width: 60px;
+    height: 60px;
+    background: #e0e7ff;
+    color: var(--primary-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin: 0 auto 1rem auto;
+}
+
+.card-header h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Formulario y Entradas
+   ========================================================================== */
+.converter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label,
+.select-wrapper label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.875rem 2.5rem 0.875rem 1rem;
+    font-size: 1.125rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+    transition: var(--transition);
+    background: #f8fafc;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--primary-accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.clear-input-btn {
+    position: absolute;
+    right: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: none;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.clear-input-btn:hover {
+    color: #ef4444;
+}
+
+.error-message {
+    font-size: 0.75rem;
+    color: #ef4444;
+    display: none;
+    margin-top: 0.25rem;
+}
+
+/* Estilo para error de validación */
+.input-group.invalid input {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.input-group.invalid .error-message {
+    display: block;
+}
+
+/* ==========================================================================
+   Selectores de Unidad y Botón Swap
+   ========================================================================== */
+.selector-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.select-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.select-wrapper select {
+    width: 100%;
+    padding: 0.875rem 0.75rem;
+    font-size: 0.95rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: #f8fafc;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.select-wrapper select:focus {
+    border-color: var(--primary-accent);
+    background: #ffffff;
+}
+
+.swap-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    background: #ffffff;
+    color: var(--primary-accent);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.swap-btn:hover {
+    background: var(--primary-accent);
+    color: #ffffff;
+    border-color: var(--primary-accent);
+    transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Tarjeta de Resultado
+   ========================================================================== */
+.result-card {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    background: #e2e8f0;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.result-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+
+.result-value {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.result-unit {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.result-formula {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Animación de Actualización */
+.result-card.animate {
+    animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.96); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Adaptación de colores del indicador térmico */
+.result-card.cold {
+    border-color: #bae6fd;
+}
+.result-card.cold .status-badge {
+    background: var(--cold-bg);
+    color: var(--cold-color);
+}
+
+.result-card.neutral {
+    border-color: #a7f3d0;
+}
+.result-card.neutral .status-badge {
+    background: var(--neutral-bg);
+    color: var(--neutral-color);
+}
+
+.result-card.warm {
+    border-color: #fed7aa;
+}
+.result-card.warm .status-badge {
+    background: var(--warm-bg);
+    color: var(--warm-color);
+}
+
+/* ==========================================================================
+   Diseño Responsive
+   ========================================================================== */
+@media (max-width: 480px) {
+    .card {
+        padding: 1.75rem 1.25rem;
+    }
+    
+    .selector-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .swap-btn {
+        width: 100%;
+        height: 40px;
+    }
+    
+    .swap-btn:hover {
+        transform: rotate(90deg);
+    }
+}
